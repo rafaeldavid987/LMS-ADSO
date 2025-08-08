@@ -4,32 +4,32 @@ import { defineField, defineType } from "sanity";
 // se define el tipo de documentpo 'student'
 export const studentType = defineType({
   name: "student",
-  title: "Student",
+  title: "Estudiante",
   type: "document",
   fields: [
     //campo para el nombre
     defineField({
       name: "firstName",
-      title: "Nombre",
+      title: "Nombres",
       type: "string",
     }),
     //campo para apellido
     defineField({
       name: "lastName",
-      title: "Apellido",
+      title: "Apellidos",
       type: "string",
     }),
     //campo para el correo - obligatorio
     defineField({
       name: "email",
-      title: "Correo",
+      title: "Correo Electronico",
       type: "string",
       validation: (Rule) => Rule.required().error("El correo es obligatorio"),
     }),
     // ID obligatorio de usuario proporcionado por clerk
     defineField({
       name: "clerkId",
-      title: "ID del Estudiante",
+      title: "ID de clerk",
       type: "string",
       validation: (Rule) =>
         Rule.required().error("El ID de clerk es obligatorio"),
@@ -48,7 +48,7 @@ export const studentType = defineType({
       lastName: "lastName",
       imageUrl: "imageUrl",
     },
-    // la funcion prepare  permite personalizar la forma como se muestra el documento
+    // la funcion prepare  perpite personalizar la forma como se muestra el documento
     prepare({ firstName, lastName, imageUrl }) {
       // funcion para capitalizar la primera y la demas en minuscula
       const capitalize = (word) => {
